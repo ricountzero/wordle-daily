@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Wordle Daily</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d1117;
+      color: #e2e8f0;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Hero banner ── */
+    .hero {
+      background: linear-gradient(135deg, #0f1623 0%, #141e33 100%);
+      border-bottom: 1px solid #1e2a3a;
+      padding: 56px 24px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(74,222,128,0.08) 0%, transparent 70%);
+      top: -200px; left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(74,222,128,0.1);
+      border: 1px solid rgba(74,222,128,0.25);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #4ade80;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+
+    .badge::before { content: '🔒'; font-size: 14px; }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span { color: #4ade80; }
+
+    .hero p {
+      color: #64748b;
+      font-size: 15px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    /* ── Summary card ── */
+    .summary {
+      background: linear-gradient(135deg, rgba(74,222,128,0.07), rgba(74,222,128,0.03));
+      border: 1px solid rgba(74,222,128,0.2);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 56px;
+    }
+
+    .summary h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .summary-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .summary-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(74,222,128,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .summary-item strong { display: block; font-size: 14px; color: #e2e8f0; }
+    .summary-item span   { font-size: 13px; color: #64748b; }
+
+    /* ── Sections ── */
+    section {
+      margin-bottom: 48px;
+    }
+
+    section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e2a3a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2 .num {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      background: rgba(74,222,128,0.12);
+      color: #4ade80;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    p { color: #94a3b8; margin-bottom: 14px; }
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: #e2e8f0; font-weight: 600; }
+
+    /* ── Highlight box ── */
+    .highlight {
+      background: rgba(99,102,241,0.07);
+      border-left: 3px solid #6366f1;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .highlight p { color: #c7d2fe; margin: 0; font-size: 15px; }
+
+    /* ── Storage table ── */
+    .storage-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    .storage-table th {
+      background: #161b2e;
+      color: #64748b;
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid #1e2a3a;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .storage-table td {
+      padding: 10px 14px;
+      border: 1px solid #1e2a3a;
+      color: #94a3b8;
+      vertical-align: top;
+    }
+
+    .storage-table tr:nth-child(even) td { background: #0f1623; }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .tag-local  { background: rgba(74,222,128,0.12); color: #4ade80; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid #1e2a3a;
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    footer p { font-size: 13px; color: #334155; margin: 0; }
+    footer a  { color: #4ade80; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="badge">Privacy Policy</div>
+  <h1>Wordle <span>Daily</span></h1>
+  <p>Last updated: May 13, 2026 &nbsp;·&nbsp; Effective immediately upon installation</p>
+</div>
+
+<!-- Main content -->
+<div class="container">
+
+  <!-- Summary card -->
+  <div class="summary">
+    <h2>⚡ Quick Summary</h2>
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="summary-icon">🚫</div>
+        <div>
+          <strong>No data collected</strong>
+          <span>We collect nothing about you</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">📵</div>
+        <div>
+          <strong>No network requests</strong>
+          <span>Works 100% offline</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">🔑</div>
+        <div>
+          <strong>Zero permissions</strong>
+          <span>No special Chrome permissions</span>
+        </div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-icon">💾</div>
+        <div>
+          <strong>Local storage only</strong>
+          <span>Game state stays on your device</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. Overview -->
+  <section>
+    <h2><span class="num">1</span> Overview</h2>
+    <p>
+      <strong>Wordle Daily</strong> ("the Extension") is a browser-based word puzzle game
+      distributed as a Chrome extension. This Privacy Policy explains what data the Extension
+      accesses, stores, and transmits — and the short answer is: almost none.
+    </p>
+    <p>
+      We are committed to your privacy. The Extension is designed to run entirely within
+      your browser without sending any information to external servers.
+    </p>
+  </section>
+
+  <!-- 2. Data We Do Not Collect -->
+  <section>
+    <h2><span class="num">2</span> Data We Do Not Collect</h2>
+    <p>The Extension does <strong>not</strong> collect, transmit, or share any of the following:</p>
+    <ul style="color:#94a3b8; padding-left:20px; margin-bottom:14px; display:flex; flex-direction:column; gap:8px;">
+      <li>Personal identification information (name, email, IP address)</li>
+      <li>Browsing history or visited URLs</li>
+      <li>Keystrokes or typed content outside the game input</li>
+      <li>Device identifiers, hardware fingerprints, or OS information</li>
+      <li>Analytics, telemetry, or crash reports</li>
+      <li>Advertising or tracking identifiers</li>
+    </ul>
+    <div class="highlight">
+      <p>The Extension makes <strong>zero network requests</strong>. No data ever leaves your browser.</p>
+    </div>
+  </section>
+
+  <!-- 3. Local Storage -->
+  <section>
+    <h2><span class="num">3</span> Local Storage</h2>
+    <p>
+      To preserve your game progress between browser sessions, the Extension uses
+      <strong>localStorage</strong> — a standard browser API that stores data locally
+      on your device only. This data is never transmitted anywhere.
+    </p>
+
+    <table class="storage-table">
+      <thead>
+        <tr>
+          <th>Key</th>
+          <th>What it stores</th>
+          <th>Where</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>wordle-state</code></td>
+          <td>Today's guesses, game result, current date, win streak, last win date</td>
+          <td><span class="tag tag-local">Your device only</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      You can clear this data at any time by clearing your browser's local storage
+      for the Extension, or by uninstalling the Extension entirely.
+    </p>
+  </section>
+
+  <!-- 4. Permissions -->
+  <section>
+    <h2><span class="num">4</span> Chrome Permissions</h2>
+    <p>
+      The Extension requests <strong>no special Chrome permissions</strong>. It does not access
+      tabs, bookmarks, cookies, clipboard (except when you explicitly click "Share Result"),
+      or any other browser APIs beyond what is needed to render the game popup.
+    </p>
+    <p>
+      The Share Result button uses the standard <code>navigator.clipboard.writeText()</code> API
+      only when you actively click the button — it writes to your clipboard and reads nothing.
+    </p>
+  </section>
+
+  <!-- 5. Third Parties -->
+  <section>
+    <h2><span class="num">5</span> Third-Party Services</h2>
+    <p>
+      The Extension does <strong>not</strong> integrate with any third-party services,
+      analytics platforms, advertising networks, or CDNs. All code is bundled locally
+      within the extension package. No external scripts are loaded.
+    </p>
+  </section>
+
+  <!-- 6. Children -->
+  <section>
+    <h2><span class="num">6</span> Children's Privacy</h2>
+    <p>
+      The Extension does not collect any information from anyone, including children
+      under the age of 13. It is safe for all ages.
+    </p>
+  </section>
+
+  <!-- 7. Changes -->
+  <section>
+    <h2><span class="num">7</span> Changes to This Policy</h2>
+    <p>
+      If we ever change this Privacy Policy, we will update the "Last updated" date at the
+      top of this page and increment the extension version. Continued use of the Extension
+      after any changes constitutes acceptance of the updated policy.
+    </p>
+    <p>
+      Given the nature of this Extension (no data collection), significant changes to this
+      policy are unlikely.
+    </p>
+  </section>
+
+  <!-- 8. Contact -->
+  <section>
+    <h2><span class="num">8</span> Contact</h2>
+    <p>
+      If you have any questions about this Privacy Policy, please open an issue or
+      contact us via the Chrome Web Store support page for this Extension.
+    </p>
+  </section>
+
+</div>
+
+<footer>
+  <p>
+    &copy; 2026 Wordle Daily &nbsp;·&nbsp;
+    All game data stays on your device &nbsp;·&nbsp;
+    No tracking, no ads, no nonsense.
+  </p>
+</footer>
+
+</body>
+</html>
